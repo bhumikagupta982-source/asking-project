@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ask You Out</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', cursive;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffd6ff);
+      text-align:center;
+    }
+
+    .gif{
+      width:260px;
+      margin-bottom:20px;
+      border-radius:14px;
+      transition:opacity 0.3s ease;
+    }
+
+    h1{
+      font-size:2.5rem;
+      color:white;
+      margin-bottom:14px;
+      transition:opacity 0.3s ease;
+      font-family: "Comic Sans MS", "Segoe Script", cursive;
+    }
+
+    .btns{
+      position:relative;
+      width:260px;
+      height:100px;
+      margin-top:10px;
+    }
+
+    button{
+      padding:12px 26px;
+      font-size:1.1rem;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.25s ease;
+      position:absolute;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    #yes{
+      background:#fff0f5;
+      color:#b5179e;
+      left:0;
+      box-shadow:0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    #yes:hover{ transform:scale(1.05); }
+
+    #no{
+      background:#eee;
+      color:#333;
+      right:0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainText">Can I steal you for a walk?🌙</h1>
+
+  <img id="mainGif" class="gif" src="https://media.tenor.com/IWvq4RD1odMAAAAi/dudu-new-dudu.gif" alt="cute">
+
+  <div class="btns">
+    <button id="yes">Okay😳</button>
+    <button id="no">Nope🙃</button>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const gif = document.getElementById("mainGif");
+  const text = document.getElementById("mainText");
+
+  // No button runs FAR on hover
+  noBtn.addEventListener("mouseenter", () => {
+    const moveX = Math.random()*800 - 400;
+    const moveY = Math.random()*600 - 300;
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    gif.style.opacity = 0;
+    text.style.opacity = 0;
+
+    setTimeout(() => {
+      gif.src = "https://media.tenor.com/nyldlvA52xYAAAAi/dudu-dance.gif";
+      text.textContent = "Yayyy 🥰 You made my day!";
+      noBtn.style.display = "none";
+
+      gif.style.opacity = 1;
+      text.style.opacity = 1;
+    }, 300);
+  });
+</script>
+
+</body>
+</html>
